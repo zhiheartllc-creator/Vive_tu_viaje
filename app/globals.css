@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  /* Lumívi Minimalist & Poetic Theme */
+  --color-lumivi-bg: #FCFBF9; /* Soft white/cream for calm space */
+  --color-lumivi-primary: #152D4A; /* Deep Blue for primary elements & backgrounds */
+  --color-lumivi-secondary: #9CA3AF; /* Soft gray for secondary info */
+  --color-lumivi-accent: #D1D5DB; /* Gentle borders/accents */
+  --color-lumivi-interactive: #4B5563; /* Buttons and active states */
+  --color-lumivi-sand: #C69C6D; /* Soft Sand Gold */
+  --color-lumivi-copper: #BE765E; /* Muted Sunset Copper */
+  
+  /* Status/Event colors (muted) */
+  --color-lumivi-flight: #E0E7FF;
+  --color-lumivi-hotel: #FEF3C7;
+  --color-lumivi-activity: #DCFCE7;
+}
+
+:root {
+  --background: #FCFBF9; /* Consistent light background */
+  --foreground: var(--color-lumivi-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #FCFBF9; /* Force light theme background for design consistency */
+    --foreground: var(--color-lumivi-primary);
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base minimal animations for calm UX */
+.fade-in {
+  animation: fadeIn 0.8s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  max-width: var(--breakpoint-sm, 640px);
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+/* Slide up animation for modals/panels */
+.slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Staggered fade-in for lists */
+.stagger-in > * {
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+.stagger-in > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-in > *:nth-child(2) { animation-delay: 0.12s; }
+.stagger-in > *:nth-child(3) { animation-delay: 0.19s; }
+.stagger-in > *:nth-child(4) { animation-delay: 0.26s; }
+.stagger-in > *:nth-child(5) { animation-delay: 0.33s; }
+.stagger-in > *:nth-child(6) { animation-delay: 0.40s; }
+
+/* Soft pulsing dot */
+.pulse-soft {
+  animation: pulseSoft 2s ease-in-out infinite;
+}
+@keyframes pulseSoft {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Timeline vertical connector */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-lumivi-accent);
+  border-radius: 1px;
+}
+.timeline-dot {
+  position: absolute;
+  left: -1.625rem;
+  top: 0.25rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--color-lumivi-accent);
+  background: var(--color-lumivi-bg);
+  z-index: 1;
+}
+.timeline-dot.confirmed {
+  background: var(--color-lumivi-primary);
+  border-color: var(--color-lumivi-primary);
+}
+
+/* Selectable chip / tag */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  border: 1px solid var(--color-lumivi-accent);
+  background: white;
+  color: var(--color-lumivi-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.chip:hover {
+  border-color: var(--color-lumivi-interactive);
+  color: var(--color-lumivi-primary);
+}
+.chip.active {
+  background: var(--color-lumivi-primary);
+  border-color: var(--color-lumivi-primary);
+  color: var(--color-lumivi-bg);
+}
+
+/* Hide scrollbar utility */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Animación específica para landing (sin salto) */
+.landing-appear {
+  opacity: 0;
+  animation: appear 0.3s ease-out forwards;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Glow Pulse Animation for AI Button */
+.animate-glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(184, 145, 94, 0.3), 0 0 40px rgba(184, 145, 94, 0.1);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(184, 145, 94, 0.6), 0 0 70px rgba(184, 145, 94, 0.2);
+    transform: scale(1.05);
+  }
+}
+
+/* Zhi AI New Design Classes */
+.glass-panel {
+  background: rgba(252, 251, 249, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ai-glow {
+  box-shadow: 0 0 25px rgba(0, 229, 156, 0.3);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.active-glow {
+  box-shadow: 0 0 12px rgba(0, 229, 156, 0.4);
+}
+
+.pulse-zhi {
+  animation: pulseZhi 8s ease-in-out infinite;
+}
+
+@keyframes pulseZhi {
+  0%, 100% { box-shadow: 0 0 12px rgba(0, 229, 156, 0.4); transform: scale(1); }
+  10% { box-shadow: 0 0 24px rgba(0, 229, 156, 0.6); transform: scale(1.03); }
+  20% { box-shadow: 0 0 12px rgba(0, 229, 156, 0.4); transform: scale(1); }
+}
+
+/* Shimmer loading effect for skeleton cards */
+.shimmer {
+  background: linear-gradient(90deg, rgba(9,34,68,0.04) 25%, rgba(9,34,68,0.09) 50%, rgba(9,34,68,0.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Fade-in for lazy-loaded photos */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
